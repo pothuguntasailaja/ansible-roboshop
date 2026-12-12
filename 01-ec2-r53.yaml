@@ -1,4 +1,4 @@
-- name: creste ec2 and r53
+- name: create ec2 and r53
   hosts: local
   connection: local
   vars:
@@ -18,7 +18,7 @@
       image_id: "{{ ami_id }}"
       tags:
         Name: "{{ item }}"
-    loop: "{{ instances }}"  
+    loop: "{{ instance }}"  
     register: ec2_output
 
   - name: print the ec2_output
