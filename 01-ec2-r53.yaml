@@ -1,0 +1,26 @@
+- name: creste ec2 and r53
+  hosts: local
+  connection: local
+  vars:
+    ami_id: "ami-0055977a6e828a4f4"
+    sg_id: "sg-0c61fbce81bf52f18"
+    zone_id: "Z057768411GBBUOBGRPG8"
+    domain_name: "daws86s.de"
+    instance: 
+    - mongodb # list annapudu shell lo loop use chesthamu
+
+  tasks:
+  - name: create ec2 instance
+    amazon.aws.ec2_instance:
+      name: "{{ item}}" 
+      instance_type: t3.micro
+      security_group: "{{ sg_id }}"
+      image_id: "{{ ami_id }}"
+      tags:
+        Name: "{{ item }}"
+    loop: "{{ instances }}"  
+    register: ec2_output
+
+  - name: print the ec2_output
+    ansible.builtin.debug:
+      msg: "{{ ec2_output }}"  
