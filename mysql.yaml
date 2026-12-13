@@ -2,4 +2,16 @@
   hosts: mysql
   become: yes
   tasks:
-  - name: 
+  - name: install mysql
+    ansible.builtin.package:
+      name: mysql-server
+      state: present
+
+  - name: start and enable mysql
+    ansible.builtin.service:
+      name: mysqld
+      state: started
+      enabled: true    
+
+  - name: setting up root password
+    ansible.builtin.command: mysql_secure_installation --set-root-pass RoboShop@1        
