@@ -14,12 +14,12 @@
       state: present
 
   - name: allow remote connections
-    ansible.builtin.replace:
-      path: /etc/redis.conf
+    ansible.builtin.replace: # words ni replace chesthundi
+      path: /etc/redis/redis.conf
       regexp: '127.0.0.1'
       replace: '0.0.0.0'
 
-  - name: disable protected mode
+  - name: disable protected mode # line ni replace chesthundi
     ansible.builtin.lineinfile:
       path: /etc/redis/redis.conf
       regexp: 'protected-mode'
