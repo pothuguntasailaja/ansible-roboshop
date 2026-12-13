@@ -1,6 +1,6 @@
 - name: mongodb server setup
   hosts: mongodb
-  become: true
+  become: yes
   tasks:
   - name: copying the mongodb repo
     ansible.builtin.copy:
