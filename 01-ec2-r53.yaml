@@ -6,11 +6,11 @@
     sg_id: "sg-0c61fbce81bf52f18"
     zone_id: "Z057768411GBBUOBGRPG8"
     domain_name: "daws86s.de"
-    instance: 
-    - mongodb # list annapudu shell lo loop use chesthamu
-    - redis
-    - mysql
-    - rabbitmq
+    # instance: 
+    # - mongodb # list annapudu shell lo loop use chesthamu
+    # - redis
+    # - mysql
+    # - rabbitmq
    
   tasks:
   - name: create ec2 instance
