@@ -9,6 +9,8 @@
     instance: 
     - mongodb # list annapudu shell lo loop use chesthamu
     - redis
+    - mysql
+    - rabbitmq
    
   tasks:
   - name: create ec2 instance
