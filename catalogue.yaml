@@ -69,7 +69,7 @@
 
   - name: start and enable catalogue
     ansible.builtin.service:
-    name: catalogue
-    enabled: yes
-    state: started
+      name: catalogue
+      enabled: yes
+      state: started
 
