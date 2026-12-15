@@ -32,8 +32,44 @@
       url: https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip 
       dest: /tmp/catalogue.zip    
 
-  - name: unzip catalogue code
+  - name: extract catalogue application
     ansible.builtin.unarchive:
       src: /tmp/catalogue.zip
       dest: /app
-      remote_src: yes    
+      remote_src: yes
+      
+  - name: install dependencies
+    community.general.npm:
+      path: /app
+
+  - name: catalogue service
+    ansible.builtin.copy:
+      src: catalogue.service
+      dest: /etc/systemd/system/catalogue.service     
+
+  - name: copy mongo repo
+    ansible.builtin.copy:
+      src: mongo.repo
+      dest: /etc/yum.repos.d/mongo.repo
+
+  - name: install mongodb client
+    ansible.builtin.package: 
+      name: mongodb-mongosh
+      state: present      
+
+  - name: connect to mongodb catalogue
+    ansible.builtin.command: mongosh mongodb.daws86s.de --quiet --eval "db.getMongo().getDBNames().indexOf('catalogue')
+    register: commmand_output
+
+
+  - name: load products into mongodb
+    ansible.builtin.shell: mongosh --host mongodb.daws86s.de </app/db/master-data.js  
+    when: catalogue_output.stdout | int < 0
+
+
+  - name: start and enable catalogue
+    ansible.builtin.service:
+    name: catalogue
+    enabled: yes
+    state: started
+
